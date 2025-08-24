@@ -1,0 +1,753 @@
+{
+	"info": {
+		"_postman_id": "movie-database-apis",
+		"name": "ChromaticsAI Movie Database API Collection",
+		"description": "Complete REST API collection for the NestJS Movie Database application with Elasticsearch integration. Pure API endpoints only - no frontend templates.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "chromatics-ai"
+	},
+	"item": [
+		{
+			"name": "Movies API",
+			"item": [
+				{
+					"name": "Get All Movies",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/movies?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"movies"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Number of items per page"
+								}
+							]
+						},
+						"description": "Retrieve all movies with pagination support"
+					}
+				},
+				{
+					"name": "Get Popular Movies",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/movies/popular?limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"popular"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Number of popular movies to return"
+								}
+							]
+						},
+						"description": "Get popular movies sorted by vote count and rating"
+					}
+				},
+				{
+					"name": "Get Recent Movies",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/movies/recent?limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"recent"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Number of recent movies to return"
+								}
+							]
+						},
+						"description": "Get recently added movies"
+					}
+				},
+				{
+					"name": "Get Movies by Genre",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/movies/genre/action?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"genre",
+								"action"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Number of movies per page"
+								}
+							]
+						},
+						"description": "Get movies filtered by genre name"
+					}
+				},
+				{
+					"name": "Get Movie by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/movies/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"1"
+							]
+						},
+						"description": "Get a specific movie by its ID with full details including actors and genres"
+					}
+				},
+				{
+					"name": "Create Movie",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"The Matrix\",\n  \"description\": \"A computer programmer is led to fight an underground war against powerful computers who have constructed his entire reality with a system called the Matrix.\",\n  \"overview\": \"Set in the 22nd century, The Matrix tells the story of a computer hacker who joins a group of underground insurgents fighting the vast and powerful computers who now rule the earth.\",\n  \"release_date\": \"1999-03-31\",\n  \"rating\": 8.7,\n  \"vote_count\": 1500000,\n  \"poster_url\": \"https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg\",\n  \"backdrop_url\": \"https://image.tmdb.org/t/p/w1280/fNG7i7RqMErkcqhohV2a6cV1Ehy.jpg\",\n  \"runtime\": 136,\n  \"status\": \"Released\",\n  \"budget\": 63000000,\n  \"revenue\": 467200000,\n  \"original_language\": \"en\",\n  \"tagline\": \"Welcome to the Real World.\",\n  \"adult\": false,\n  \"tmdb_id\": \"603\",\n  \"imdb_id\": \"tt0133093\",\n  \"poster_path\": \"/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg\",\n  \"backdrop_path\": \"/fNG7i7RqMErkcqhohV2a6cV1Ehy.jpg\",\n  \"vote_average\": 8.7\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/movies",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"movies"
+							]
+						},
+						"description": "Create a new movie record"
+					}
+				},
+				{
+					"name": "Update Movie",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"The Matrix Reloaded\",\n  \"rating\": 7.2,\n  \"overview\": \"Updated overview for the sequel\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/movies/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"1"
+							]
+						},
+						"description": "Update an existing movie by ID"
+					}
+				},
+				{
+					"name": "Delete Movie",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/movies/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"1"
+							]
+						},
+						"description": "Delete a movie by ID"
+					}
+				}
+			],
+			"description": "All movie-related API endpoints"
+		},
+		{
+			"name": "Actors API",
+			"item": [
+				{
+					"name": "Get All Actors",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/actors?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"actors"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Number of actors per page"
+								}
+							]
+						},
+						"description": "Retrieve all actors with pagination"
+					}
+				},
+				{
+					"name": "Search Actors",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/actors/search?q=leonardo&page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"actors",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "leonardo",
+									"description": "Search query for actor name or biography"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Number of results per page"
+								}
+							]
+						},
+						"description": "Search actors by name or biography"
+					}
+				},
+				{
+					"name": "Get Actor by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/actors/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"actors",
+								"1"
+							]
+						},
+						"description": "Get a specific actor by ID with their movies"
+					}
+				},
+				{
+					"name": "Create Actor",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Keanu Reeves\",\n  \"biography\": \"Keanu Charles Reeves is a Canadian actor, producer, musician and philanthropist. Born in Beirut and raised in Toronto, Reeves began acting in theatre productions and in television films before making his feature film debut in Youngblood.\",\n  \"birth_date\": \"1964-09-02\",\n  \"place_of_birth\": \"Beirut, Lebanon\",\n  \"profile_path\": \"/4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg\",\n  \"popularity\": 85.6,\n  \"gender\": 2,\n  \"tmdb_id\": \"6384\",\n  \"imdb_id\": \"nm0000206\",\n  \"adult\": false\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/actors",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"actors"
+							]
+						},
+						"description": "Create a new actor record"
+					}
+				},
+				{
+					"name": "Update Actor",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"popularity\": 90.5,\n  \"biography\": \"Updated biography for the actor\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/actors/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"actors",
+								"1"
+							]
+						},
+						"description": "Update an existing actor by ID"
+					}
+				},
+				{
+					"name": "Delete Actor",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/actors/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"actors",
+								"1"
+							]
+						},
+						"description": "Delete an actor by ID"
+					}
+				}
+			],
+			"description": "All actor-related API endpoints"
+		},
+		{
+			"name": "Genres API",
+			"item": [
+				{
+					"name": "Get All Genres",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/genres",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"genres"
+							]
+						},
+						"description": "Retrieve all genres with their associated movies"
+					}
+				},
+				{
+					"name": "Get Genre by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/genres/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"genres",
+								"1"
+							]
+						},
+						"description": "Get a specific genre by ID with its movies"
+					}
+				},
+				{
+					"name": "Create Genre",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Science Fiction\",\n  \"description\": \"Science fiction (often shortened to sci-fi or SF) is a genre of speculative fiction which typically deals with futuristic concepts such as advanced science and technology, space exploration, time travel, parallel universes, and extraterrestrial life.\",\n  \"tmdb_id\": \"878\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/genres",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"genres"
+							]
+						},
+						"description": "Create a new genre"
+					}
+				},
+				{
+					"name": "Update Genre",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Updated description for the genre\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/genres/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"genres",
+								"1"
+							]
+						},
+						"description": "Update an existing genre by ID"
+					}
+				},
+				{
+					"name": "Delete Genre",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/genres/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"genres",
+								"1"
+							]
+						},
+						"description": "Delete a genre by ID"
+					}
+				}
+			],
+			"description": "All genre-related API endpoints"
+		},
+		{
+			"name": "Search API",
+			"item": [
+				{
+					"name": "Search Movies and Actors",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/search?q=inception&page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "inception",
+									"description": "Search query for movies and actors"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Number of results per page"
+								}
+							]
+						},
+						"description": "Search across movies and actors using Elasticsearch"
+					}
+				},
+				{
+					"name": "Get Search Suggestions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/search/suggestions?q=leo&limit=5",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"search",
+								"suggestions"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "leo",
+									"description": "Partial search query for suggestions"
+								},
+								{
+									"key": "limit",
+									"value": "5",
+									"description": "Number of suggestions to return"
+								}
+							]
+						},
+						"description": "Get search suggestions for autocomplete functionality"
+					}
+				}
+			],
+			"description": "Elasticsearch-powered search functionality"
+		},
+		{
+			"name": "Dashboard API",
+			"item": [
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/dashboard/stats",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"dashboard",
+								"stats"
+							]
+						},
+						"description": "Get dashboard statistics including total counts, recent movies, popular movies, and popular actors"
+					}
+				},
+				{
+					"name": "Get Movies by Genre Distribution",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/dashboard/movies-by-genre",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"dashboard",
+								"movies-by-genre"
+							]
+						},
+						"description": "Get movie distribution across different genres for analytics"
+					}
+				}
+			],
+			"description": "Dashboard and analytics endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Set base URL if not already set",
+					"if (!pm.environment.get('baseUrl')) {",
+					"    pm.environment.set('baseUrl', 'http://localhost:3000');",
+					"}",
+					"",
+					"// Add timestamp to requests",
+					"pm.environment.set('timestamp', new Date().toISOString());"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Global test to check response status",
+					"pm.test('Response status is 2xx', function () {",
+					"    pm.expect(pm.response.code).to.be.within(200, 299);",
+					"});",
+					"",
+					"// Check response time",
+					"pm.test('Response time is less than 5000ms', function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(5000);",
+					"});",
+					"",
+					"// Check content type for all API endpoints",
+					"pm.test('Content-Type is application/json', function () {",
+					"    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"description": "Base URL for the Movie Database API"
+		}
+	]
+}
